@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account - Kachra Seth</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><div class="logo-icon">♻</div><div><span class="logo-text">Kachra Seth</span><span class="logo-sub">Betul Ka #1 Scrap Network</span></div></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="rates.html">Live Rates</a>
+      <a href="booking.html">Pickup Book Karo</a>
+      <a href="kabadiwala.html">Kabadiwala Bano</a>
+      <a href="dashboard.html" class="active">My Account</a>
+      <a href="admin.html">Admin</a>
+      <a href="booking.html" class="nav-cta">Free Pickup</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="rates.html">Live Rates</a><a href="booking.html">Pickup Book Karo</a><a href="kabadiwala.html">Kabadiwala Bano</a><a href="dashboard.html">My Account</a><a href="admin.html">Admin</a>
+  </div>
+</nav>
+
+<div style="max-width:1100px;margin:0 auto;padding:32px 5%">
+
+  <!-- HEADER -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px">
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="width:56px;height:56px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--green)">RS</div>
+      <div>
+        <h2 style="font-size:22px;font-weight:800">Namaste, Ramesh! 👋</h2>
+        <p style="font-size:13px;color:var(--gray)">Member since January 2024 &nbsp;|&nbsp; Betul Shahar</p>
+      </div>
+    </div>
+    <a href="booking.html" class="btn-primary">+ New Pickup Book Karo</a>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row" style="margin-bottom:32px">
+    <div class="stat-card"><div class="big">12</div><div class="label">Total Pickups</div></div>
+    <div class="stat-card"><div class="big" style="color:var(--orange)">₹8,450</div><div class="label">Total Kamaai</div></div>
+    <div class="stat-card"><div class="big">487 kg</div><div class="label">Kabad Becha</div></div>
+    <div class="stat-card"><div class="big" style="color:#27ae60">🌱 243</div><div class="label">Eco Points</div></div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('bookings',this)">📦 Meri Bookings</div>
+    <div class="tab" onclick="showTab('history',this)">📋 History</div>
+    <div class="tab" onclick="showTab('profile',this)">👤 Profile</div>
+  </div>
+
+  <!-- BOOKINGS TAB -->
+  <div id="tab-bookings">
+    <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="chip active" onclick="filterStatus('all',this)">Sab</button>
+      <button class="chip" onclick="filterStatus('pending',this)">⏳ Pending</button>
+      <button class="chip" onclick="filterStatus('confirmed',this)">✅ Confirmed</button>
+      <button class="chip" onclick="filterStatus('completed',this)">🎉 Completed</button>
+      <button class="chip" onclick="filterStatus('cancelled',this)">❌ Cancelled</button>
+    </div>
+    <div id="bookingsList"></div>
+  </div>
+
+  <!-- HISTORY TAB -->
+  <div id="tab-history" style="display:none">
+    <h3 style="font-weight:800;margin-bottom:20px">💰 Payment History</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Samaan</th><th>Wazan</th><th>Rate</th><th>Amount</th><th>Payment</th></tr></thead>
+        <tbody>
+          <tr><td>15 Mar 2024</td><td>📰 Raddi + 🔩 Loha</td><td>22 kg</td><td>Mixed</td><td style="font-weight:700;color:var(--green)">₹680</td><td><span class="badge badge-green">UPI ✓</span></td></tr>
+          <tr><td>8 Mar 2024</td><td>📺 TV + Electronics</td><td>8 kg</td><td>₹40/kg</td><td style="font-weight:700;color:var(--green)">₹320</td><td><span class="badge badge-green">Cash ✓</span></td></tr>
+          <tr><td>1 Mar 2024</td><td>📦 Cardboard</td><td>35 kg</td><td>₹10/kg</td><td style="font-weight:700;color:var(--green)">₹350</td><td><span class="badge badge-green">UPI ✓</span></td></tr>
+          <tr><td>20 Feb 2024</td><td>🟡 Taamba</td><td>3 kg</td><td>₹480/kg</td><td style="font-weight:700;color:var(--green)">₹1,440</td><td><span class="badge badge-green">UPI ✓</span></td></tr>
+          <tr><td>12 Feb 2024</td><td>📰 Raddi</td><td>40 kg</td><td>₹12/kg</td><td style="font-weight:700;color:var(--green)">₹480</td><td><span class="badge badge-green">Cash ✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:20px;padding:16px;background:var(--green-light);border-radius:12px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-weight:700">Yeh Mahine Ki Total Kamaai:</span>
+      <span style="font-size:24px;font-weight:800;color:var(--green)">₹3,270</span>
+    </div>
+  </div>
+
+  <!-- PROFILE TAB -->
+  <div id="tab-profile" style="display:none">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div class="card">
+        <h3 style="font-weight:800;margin-bottom:20px">👤 Personal Info</h3>
+        <div class="form-group"><label>Naam</label><input type="text" value="Ramesh Kumar"></div>
+        <div class="form-group"><label>Mobile</label><input type="tel" value="+91 98765 43210"></div>
+        <div class="form-group"><label>Email</label><input type="email" value="ramesh@gmail.com"></div>
+        <div class="form-group"><label>Address</label><textarea rows="2">H-42, Block C, Betul Bazar, Betul - 460001</textarea></div>
+        <button class="btn-primary" style="width:100%">💾 Save Karo</button>
+      </div>
+      <div class="card">
+        <h3 style="font-weight:800;margin-bottom:20px">💰 Payment Details</h3>
+        <div class="form-group"><label>UPI ID</label><input type="text" value="ramesh@paytm"></div>
+        <div class="form-group"><label>Bank Account</label><input type="text" placeholder="Account Number"></div>
+        <div class="form-group"><label>IFSC Code</label><input type="text" placeholder="HDFC0001234"></div>
+        <button class="btn-primary" style="width:100%">💾 Save Karo</button>
+        <div style="margin-top:16px;padding:12px;background:var(--green-light);border-radius:10px;font-size:13px;color:var(--green)">
+          ✅ UPI verified — payment ready
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="foot-brand"><div class="foot-logo">♻ Kachra Seth</div><p>Betul District ka sabse bharosemand kabadiwala network.</p><p>📞 1800-KACHRA</p></div>
+    <div class="foot-col"><h5>Services</h5><a href="booking.html">New Pickup</a><a href="rates.html">Live Rates</a></div>
+    <div class="foot-col"><h5>Help</h5><a href="#">FAQ</a><a href="#">Contact</a></div>
+    <div class="foot-col"><h5>Account</h5><a href="#">Settings</a><a href="#">Logout</a></div>
+  </div>
+  <div class="foot-bottom">© 2024 Kachra Seth. 🌱</div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+const bookings=[
+  {id:'KS001234',date:'Aaj, 3:00–5:00 PM',items:'📰 Raddi, 🔩 Loha',kabadiwala:'Mohsin Ali ⭐4.9',status:'confirmed',est:'₹400–600'},
+  {id:'KS001198',date:'Kal, 10:00–12:00 PM',items:'📺 Electronics',kabadiwala:'Ramzan Khan ⭐4.8',status:'pending',est:'₹200–400'},
+  {id:'KS001102',date:'10 Mar, Complete',items:'📦 Cardboard 35kg',kabadiwala:'Salim Bhai ⭐5.0',status:'completed',est:'₹350'},
+  {id:'KS001055',date:'2 Mar, Complete',items:'🟡 Taamba 3kg',kabadiwala:'Raju Kabadi ⭐4.7',status:'completed',est:'₹1,440'},
+  {id:'KS000987',date:'25 Feb, Cancelled',items:'📰 Raddi',kabadiwala:'—',status:'cancelled',est:'—'},
+];
+
+const statusColors={confirmed:'badge-green',pending:'badge-orange',completed:'badge-gray',cancelled:'badge-red'};
+const statusText={confirmed:'✅ Confirmed',pending:'⏳ Pending',completed:'✓ Completed',cancelled:'❌ Cancelled'};
+
+function renderBookings(filter){
+  const data=filter==='all'?bookings:bookings.filter(b=>b.status===filter);
+  document.getElementById('bookingsList').innerHTML=data.map(b=>`
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+        <div>
+          <div style="font-size:16px;font-weight:700">${b.items}</div>
+          <div style="font-size:13px;color:var(--gray);margin-top:4px">🗓️ ${b.date} &nbsp;|&nbsp; 👤 ${b.kabadiwala}</div>
+          <div style="font-size:13px;color:var(--gray)">Booking ID: ${b.id} &nbsp;|&nbsp; Est: ${b.est}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="badge ${statusColors[b.status]}">${statusText[b.status]}</span>
+          ${b.status==='pending'?'<button onclick="alert(\'Booking cancelled\')" style="padding:6px 12px;background:#ffeaea;color:#c0392b;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-family:inherit">Cancel</button>':''}
+        </div>
+      </div>
+    </div>
+  `).join('') || '<div style="padding:32px;text-align:center;color:var(--gray)">Koi booking nahi mili</div>';
+}
+
+function filterStatus(s,el){
+  document.querySelectorAll('#tab-bookings .chip').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  renderBookings(s);
+}
+
+function showTab(name,el){
+  ['bookings','history','profile'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display=t===name?'block':'none';
+  });
+  document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+}
+
+renderBookings('all');
+</script>
+</body>
+</html>

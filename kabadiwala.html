@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabadiwala Bano - Kachra Seth</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><div class="logo-icon">♻</div><div><span class="logo-text">Kachra Seth</span><span class="logo-sub">Betul Ka #1 Scrap Network</span></div></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="rates.html">Live Rates</a>
+      <a href="booking.html">Pickup Book Karo</a>
+      <a href="kabadiwala.html" class="active">Kabadiwala Bano</a>
+      <a href="dashboard.html">My Account</a>
+      <a href="admin.html">Admin</a>
+      <a href="booking.html" class="nav-cta">Free Pickup</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="rates.html">Live Rates</a><a href="booking.html">Pickup Book Karo</a><a href="kabadiwala.html">Kabadiwala Bano</a><a href="dashboard.html">My Account</a><a href="admin.html">Admin</a>
+  </div>
+</nav>
+
+<div style="background:linear-gradient(135deg,#1a7a4a,#0f5c35);color:white;padding:64px 5%;text-align:center">
+  <h1 style="font-size:42px;font-weight:800;margin-bottom:12px">🤝 Kachra Seth Network Mein Judo</h1>
+  <p style="font-size:18px;opacity:0.9;max-width:600px;margin:0 auto 28px">Betul ke 200+ kabadiwaale rozana ₹800–₹3000 kama rahe hain. Kya aap taiyaar hain?</p>
+  <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap">
+    <div style="text-align:center"><div style="font-size:32px;font-weight:800">₹800–3000</div><div style="font-size:14px;opacity:0.8">Rozana Kamaai</div></div>
+    <div style="width:1px;background:rgba(255,255,255,0.3)"></div>
+    <div style="text-align:center"><div style="font-size:32px;font-weight:800">2000+</div><div style="font-size:14px;opacity:0.8">Active Members</div></div>
+    <div style="width:1px;background:rgba(255,255,255,0.3)"></div>
+    <div style="text-align:center"><div style="font-size:32px;font-weight:800">Free</div><div style="font-size:14px;opacity:0.8">Registration</div></div>
+  </div>
+</div>
+
+<div style="max-width:1100px;margin:0 auto;padding:40px 5%">
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
+
+    <!-- LEFT: BENEFITS -->
+    <div>
+      <h2 style="font-size:26px;font-weight:800;margin-bottom:24px">Humse Kya Milega?</h2>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start">
+          <div style="font-size:28px;min-width:40px">📍</div>
+          <div><h4 style="font-weight:700;margin-bottom:4px">Rozana Pickup Orders</h4><p style="font-size:14px;color:var(--gray)">Aapke area mein customers khud aayenge — aapko dhundhne nahi padenge. App pe order aata hai, aap jaate hain.</p></div>
+        </div>
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start">
+          <div style="font-size:28px;min-width:40px">💰</div>
+          <div><h4 style="font-weight:700;margin-bottom:4px">Weekly Settlement</h4><p style="font-size:14px;color:var(--gray)">Har Shaniwar ko aapka pura hisaab clear hoga. Direct bank mein paisa. No delay, no hassle.</p></div>
+        </div>
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start">
+          <div style="font-size:28px;min-width:40px">🎓</div>
+          <div><h4 style="font-weight:700;margin-bottom:4px">Free Training & Support</h4><p style="font-size:14px;color:var(--gray)">App use karna, digital weighing, customer handling — sab sikhayenge. 24/7 WhatsApp support available hai.</p></div>
+        </div>
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start">
+          <div style="font-size:28px;min-width:40px">⭐</div>
+          <div><h4 style="font-weight:700;margin-bottom:4px">Rating & Rewards</h4><p style="font-size:14px;color:var(--gray)">Achha rating = zyada orders. Top performers ko monthly bonus aur awards milte hain.</p></div>
+        </div>
+        <div class="card" style="display:flex;gap:16px;align-items:flex-start">
+          <div style="font-size:28px;min-width:40px">🔧</div>
+          <div><h4 style="font-weight:700;margin-bottom:4px">Digital Tools Free</h4><p style="font-size:14px;color:var(--gray)">Digital scale, app, receipt generator — sab free. Investment zero, kamaai shuru se.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: REGISTRATION FORM -->
+    <div class="card" id="regForm">
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:20px">📝 Free Registration Karo</h3>
+      <div class="form-group"><label>Pura Naam *</label><input type="text" placeholder="Mohan Singh"></div>
+      <div class="form-group"><label>Mobile Number *</label><input type="tel" placeholder="+91 98765 43210"></div>
+      <div class="form-group"><label>Aadhar Number *</label><input type="text" placeholder="1234 5678 9012" maxlength="14"></div>
+      <div class="form-group">
+        <label>Working Area *</label>
+        <select>
+          <option value="">Select Area</option>
+          <option>Betul Shahar</option><option>Multai</option><option>Amla</option>
+          <option>Athner</option><option>Bhensdehi</option><option>Ghoradongri</option>
+          <option>Chicholi</option><option>Prabhat Pattan</option><option>Shahpur</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Kya Aapke Paas Vehicle Hai?</label>
+        <select>
+          <option>Haan — Cycle</option><option>Haan — E-Rickshaw</option>
+          <option>Haan — Tempo/Truck</option><option>Nahi</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Experience</label>
+        <select>
+          <option>Naya (0–1 saal)</option><option>1–3 saal</option><option>3–5 saal</option><option>5+ saal</option>
+        </select>
+      </div>
+      <button class="submit-btn" onclick="submitReg()">🚀 Join Karo — Bilkul Free!</button>
+      <p class="form-note">✔ No registration fee &nbsp;✔ ID verification required &nbsp;✔ Training provided</p>
+    </div>
+
+    <div id="regSuccess" style="display:none" class="card" style="text-align:center">
+      <div style="font-size:60px;margin-bottom:16px">🎉</div>
+      <h3 style="font-weight:800;font-size:22px;color:var(--green);margin-bottom:8px">Registration Ho Gayi!</h3>
+      <p style="color:var(--gray)">24 ghante mein humara team aapko call karega aur training schedule karenge.</p>
+    </div>
+
+  </div>
+
+  <!-- HOW TO JOIN -->
+  <div style="margin-top:60px">
+    <h2 style="font-size:26px;font-weight:800;text-align:center;margin-bottom:32px">Join Karna Kitna <span style="color:var(--green)">Aasaan Hai?</span></h2>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-icon">📝</div><div class="step-num">01</div><h4>Register Karo</h4><p>Online form bharo — bilkul free, sirf 5 minute</p></div>
+      <div class="step-arrow">→</div>
+      <div class="step-card"><div class="step-icon">📞</div><div class="step-num">02</div><h4>Call Aayegi</h4><p>24 ghante mein humara team call karega</p></div>
+      <div class="step-arrow">→</div>
+      <div class="step-card"><div class="step-icon">🎓</div><div class="step-num">03</div><h4>Training Lo</h4><p>1 din ki free training — app, weighing, payment</p></div>
+      <div class="step-arrow">→</div>
+      <div class="step-card"><div class="step-icon">💰</div><div class="step-num">04</div><h4>Kama Lo!</h4><p>Pehle din se hi orders milenge aur paisa kamao</p></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="foot-brand"><div class="foot-logo">♻ Kachra Seth</div><p>Betul District ka sabse bharosemand kabadiwala network.</p><p>📞 1800-KACHRA<br>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="08606d64784863696b607a697b6d7c60266166">[email&#160;protected]</a></p></div>
+    <div class="foot-col"><h5>Services</h5><a href="booking.html">Ghar Se Pickup</a><a href="rates.html">Live Rates</a></div>
+    <div class="foot-col"><h5>Kabadiwala</h5><a href="kabadiwala.html">Join Network</a><a href="#">Training</a></div>
+    <div class="foot-col"><h5>Company</h5><a href="#">About</a><a href="#">Privacy</a></div>
+  </div>
+  <div class="foot-bottom">© 2024 Kachra Seth. 🌱</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.m

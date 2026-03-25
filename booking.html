@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pickup Book Karo - Kachra Seth</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><div class="logo-icon">♻</div><div><span class="logo-text">Kachra Seth</span><span class="logo-sub">Betul Ka #1 Scrap Network</span></div></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="rates.html">Live Rates</a>
+      <a href="booking.html" class="active">Pickup Book Karo</a>
+      <a href="kabadiwala.html">Kabadiwala Bano</a>
+      <a href="dashboard.html">My Account</a>
+      <a href="admin.html">Admin</a>
+      <a href="booking.html" class="nav-cta">Free Pickup</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="rates.html">Live Rates</a><a href="booking.html">Pickup Book Karo</a><a href="kabadiwala.html">Kabadiwala Bano</a><a href="dashboard.html">My Account</a><a href="admin.html">Admin</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>📅 Free Pickup Book Karo</h1>
+  <p>2 ghante mein kabadiwala aapke ghar aayega — bilkul free!</p>
+</div>
+
+<div style="max-width:900px;margin:40px auto;padding:0 5%">
+
+  <!-- PROGRESS -->
+  <div id="stepProgress" style="display:flex;gap:0;margin-bottom:40px">
+    <div class="progress-step active" id="ps1"><div class="ps-num">1</div><div class="ps-label">Aapki Info</div></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" id="ps2"><div class="ps-num">2</div><div class="ps-label">Samaan</div></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" id="ps3"><div class="ps-num">3</div><div class="ps-label">Schedule</div></div>
+    <div class="progress-line"></div>
+    <div class="progress-step" id="ps4"><div class="ps-num">4</div><div class="ps-label">Confirm</div></div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div id="step1" class="card" style="max-width:600px;margin:0 auto">
+    <h3 style="font-size:20px;font-weight:800;margin-bottom:20px">👤 Aapki Jaankari</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="form-group"><label>Pura Naam *</label><input type="text" id="fname" placeholder="Ramesh Kumar"></div>
+      <div class="form-group"><label>Mobile Number *</label><input type="tel" id="fmobile" placeholder="+91 98765 43210"></div>
+    </div>
+    <div class="form-group"><label>Email (Optional)</label><input type="email" id="femail" placeholder="ramesh@gmail.com"></div>
+    <div class="form-group"><label>Pura Address *</label><textarea id="faddress" rows="2" placeholder="Ghar no., Gali, Mohalla..."></textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="form-group">
+        <label>Tehsil *</label>
+        <select id="ftehsil" onchange="onTehsilChange()">
+          <option value="">Tehsil Choose Karo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Colony / Mohalla *</label>
+        <select id="farea">
+          <option value="">Pehle Tehsil Choose Karo</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="form-group">
+        <label>PIN Code</label>
+        <input type="text" id="fpin" placeholder="Auto fill hoga" readonly style="background:#f5f5f5">
+      </div>
+      <div class="form-group">
+        <label>Floor Type</label>
+        <select id="ffloor">
+          <option>Ground Floor</option><option>1st Floor</option><option>2nd Floor+</option><option>Villa/Independent</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-primary" style="width:100%;font-size:16px;padding:14px" onclick="goStep(2)">Aage Badho →</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2" class="card" style="max-width:600px;margin:0 auto;display:none">
+    <h3 style="font-size:20px;font-weight:800;margin-bottom:20px">♻️ Kya Bechna Hai?</h3>
+    <p style="font-size:14px;color:var(--gray);margin-bottom:16px">Ek ya zyada categories choose karo</p>
+    <div id="scrapItems" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>
+    <div class="form-group" style="margin-top:20px">
+      <label>Estimated Quantity</label>
+      <select id="fqty">
+        <option>Thoda (5–10 kg)</option>
+        <option>Theek Theek (10–25 kg)</option>
+        <option>Zyada (25–50 kg)</option>
+        <option>Bahut Zyada (50kg+)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Koi Special Samaan? (Optional)</label>
+      <textarea id="fspecial" rows="2" placeholder="e.g., Purana fridge, cycle, furniture..."></textarea>
+    </div>
+    <div style="display:flex;gap:12px">
+      <button class="btn-secondary" style="flex:1" onclick="goStep(1)">← Wapas</button>
+      <button class="btn-primary" style="flex:2" onclick="goStep(3)">Aage Badho →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="step3" class="card" style="max-width:600px;margin:0 auto;display:none">
+    <h3 style="font-size:20px;font-weight:800;margin-bottom:20px">🗓️ Pickup Schedule Karo</h3>
+    <div class="form-group"><label>Pickup Date *</label><input type="date" id="fdate"></div>
+    <div class="form-group">
+      <label>Time Slot *</label>
+      <div id="timeSlots" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px"></div>
+    </div>
+    <div class="form-group">
+      <label>Payment Method</label>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <div class="chip active" onclick="selectPayment(this,'cash')" id="payChipCash">💵 Cash</div>
+        <div class="chip" onclick="selectPayment(this,'upi')" id="payChipUpi">📱 UPI</div>
+        <div class="chip" onclick="selectPayment(this,'bank')" id="payChipBank">🏦 Bank Transfer</div>
+      </div>
+    </div>
+    <div class="form-group"><label>Koi Note? (Optional)</label><textarea id="fnote" rows="2" placeholder="e.g., Gate pe ring karna, 2nd floor hai..."></textarea></div>
+    <div style="display:flex;gap:12px">
+      <button class="btn-secondary" style="flex:1" onclick="goStep(2)">← Wapas</button>
+      <button class="btn-primary" style="flex:2" onclick="goStep(4)">Summary Dekho →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div id="step4" class="card" style="max-width:600px;margin:0 auto;display:none">
+    <h3 style="font-size:20px;font-weight:800;margin-bottom:20px">✅ Booking Summary</h3>
+    <div id="summaryBox" style="background:var(--light);border-radius:12px;padding:20px;margin-bottom:20px;font-size:14px;line-height:2"></div>
+    <div class="alert alert-success" style="margin-bottom:16px">🎉 Free pickup — koi charge nahi! Kabadiwala aapke ghar aakar weighing aur payment karega.</div>
+    <button class="btn-primary" style="width:100%;font-size:16px;padding:14px" onclick="confirmBooking()">🚀 Booking Confirm Karo!</button>
+    <button class="btn-secondary" style="width:100%;margin-top:10px" onclick="goStep(3)">← Edit Karo</button>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="stepSuccess" style="display:none;text-align:center;padding:48px 20px">
+    <div style="font-size:80px;margin-bottom:20px">🎉</div>
+    <h2 style="font-size:28px;font-weight:800;color:var(--green);margin-bottom:12px">Booking Ho Gayi!</h2>
+    <p style="font-size:16px;color:var(--gray);margin-bottom:8px">Booking ID: <strong id="bookingId" style="color:var(--green)"></strong></p>
+    <p style="font-size:15px;color:var(--gray);margin-bottom:28px">Aapke mobile pe SMS aayega. Kabadiwala time pe pahunchega.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="dashboard.html" class="btn-primary">📊 My Bookings Dekho</a>
+      <a href="index.html" class="btn-secondary">🏠 Home</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="foot-brand"><div class="foot-logo">♻ Kachra Seth</div><p>Betul District ka sabse bharosemand kabadiwala network.</p><p>📞 1800-KACHRA<br>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a3cbc6cfd3e3c8c2c0cbd1c2d0c6d7cb8dcacd">[email&#160;protected]</a></p></div>
+    <div class="foot-col"><h5>Services</h5><a href="booking.html">Ghar Se Pickup</a><a href="rates.html">Live Rates</a></div>
+    <div class="foot-col"><h5>Help</h5><a href="#">FAQ</a><a href="#">Contact Us</a></div>
+    <div class="foot-col"><h5>Company</h5><a href="#">About</a><a href="#">Privacy</a></div>
+  </div>
+  <div class="foot-bottom">© 2024 Kachra Seth. 🌱</div>
+</footer>
+
+<style>
+.progress-step{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.ps-num{width:36px;height:36px;border-radius:50%;background:var(--border);color:var(--gray);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;transition:all 0.3s}
+.ps-label{font-size:12px;color:var(--gray);font-weight:600}
+.progress-step.active .ps-num{background:var(--green);color:white}
+.progress-step.active .ps-label{color:var(--green)}
+.progress-step.done .ps-num{background:var(--green-light);color:var(--green)}
+.progress-line{flex:1;height:2px;background:var(--border);margin-top:17px;max-width:60px}
+.time-slot{padding:10px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;text-align:center;transition:all 0.2s}
+.time-slot.active{border-color:var(--green);background:var(--green-light);color:var(--green)}
+.time-slot.booked{background:#f5f5f5;color:#bbb;cursor:not-allowed}
+.scrap-item-card{border:1.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.scrap-item-card.active{border-color:var(--green);background:var(--green-light);color:var(--green)}
+</style>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="main.js"></script>
+<script>
+const scrapData=[
+  {name:'Raddi/Kaagaz',icon:'📰',cat:'paper'},{name:'Akhbaar',icon:'📰',cat:'paper'},
+  {name:'Loha/Steel',icon:'🔩',cat:'metal'},{name:'Taamba',icon:'🟡',cat:'metal'},
+  {name:'Plastic',icon:'🍶',cat:'plastic'},{name:'Cardboard',icon:'📦',cat:'paper'},
+  {name:'Electronics',icon:'📺',cat:'electronic'},{name:'Aluminum',icon:'🥈',cat:'metal'},
+  {name:'Kaanch',icon:'🪟',cat:'other'},{name:'Kapda',icon:'👕',cat:'other'},
+];
+const timeSlotData=[
+  {time:'9:00 AM – 11:00 AM',avail:true},{time:'11:00 AM – 1:00 PM',avail:true},
+  {time:'1:00 PM – 3:00 PM',avail:false},{time:'3:00 PM – 5:00 PM',avail:true},
+  {time:'5:00 PM – 7:00 PM',avail:true},{time:'7:00 PM – 9:00 PM',avail:false},
+];
+
+let selectedTime='';
+let selectedPayment='cash';
+
+// Init Betul tehsil dropdown
+populateTehsilDropdown('ftehsil');
+
+function onTehsilChange() {
+  const tehsil = document.getElementById('ftehsil').value;
+  populateAreaDropdown('farea', tehsil);
+  document.getElementById('fpin').value = getPinByTehsil(tehsil);
+}
+
+document.getElementById('scrapItems').innerHTML=scrapData.map((s,i)=>`
+  <div class="scrap-item-card" onclick="this.classList.toggle('active')" data-name="${s.name}">
+    <span style="font-size:22px">${s.icon}</span>${s.name}
+  </div>`).join('');
+
+document.getElementById('timeSlots').innerHTML=timeSlotData.map(s=>`
+  <div class="time-slot ${s.avail?'':'booked'}" onclick="${s.avail?"selectTime(this,'"+s.time+"')":''}">
+    ${s.avail?s.time:s.time+' <small>(Full)</small>'}
+  </div>`).join('');
+
+const minDate=new Date();minDate.setDate(minDate.getDate());
+document.getElementById('fdate').min=minDate.toISOString().split('T')[0];
+document.getElementById('fdate').value=minDate.toISOString().split('T')[0];
+
+function selectTime(el,t){
+  selectedTime=t;
+  document.querySelectorAll('.time-slot:not(.booked)').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+}
+function selectPayment(el,p){
+  selectedPayment=p;
+  document.querySelectorAll('#step3 .chip').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function goStep(n){
+  for(let i=1;i<=4;i++){
+    const s=document.getElementById('step'+i);
+    if(s) s.style.display=i===n?'block':'none';
+    const ps=document.getElementById('ps'+i);
+    if(ps){
+      ps.classList.remove('active','done');
+      if(i<n) ps.classList.add('done');
+      if(i===n) ps.classList.add('active');
+    }
+  }
+  if(n===4) buildSummary();
+  window.scrollTo({top:120,behavior:'smooth'});
+}
+
+function buildSummary(){
+  const items=Array.from(document.querySelectorAll('.scrap-item-card.active')).map(el=>el.dataset.name);
+  document.getElementById('summaryBox').innerHTML=`
+    <b>👤 Naam:</b> ${document.getElementById('fname').value||'—'}<br>
+    <b>📞 Mobile:</b> ${document.getElementById('fmobile').value||'—'}<br>
+    <b>📍 Address:</b> ${document.getElementById('faddress').value||'—'}, ${document.getElementById('farea').value||'—'}<br>
+    <b>♻️ Samaan:</b> ${items.length?items.join(', '):'—'}<br>
+    <b>📦 Quantity:</b> ${document.getElementById('fqty').value}<br>
+    <b>🗓️ Date:</b> ${document.getElementById('fdate').value}<br>
+    <b>⏰ Time Slot:</b> ${selectedTime||'—'}<br>
+    <b>💰 Payment:</b> ${selectedPayment==='cash'?'💵 Cash':selectedPayment==='upi'?'📱 UPI':'🏦 Bank Transfer'}<br>
+  `;
+}
+
+function confirmBooking(){
+  const id='KS'+Date.now().toString().slice(-6);
+  document.getElementById('bookingId').

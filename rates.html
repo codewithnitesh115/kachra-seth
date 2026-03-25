@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Rates - Kachra Seth</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><div class="logo-icon">♻</div><div><span class="logo-text">Kachra Seth</span><span class="logo-sub">Betul Ka #1 Scrap Network</span></div></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="rates.html" class="active">Live Rates</a>
+      <a href="booking.html">Pickup Book Karo</a>
+      <a href="kabadiwala.html">Kabadiwala Bano</a>
+      <a href="dashboard.html">My Account</a>
+      <a href="admin.html">Admin</a>
+      <a href="booking.html" class="nav-cta">Free Pickup</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a><a href="rates.html">Live Rates</a><a href="booking.html">Pickup Book Karo</a><a href="kabadiwala.html">Kabadiwala Bano</a><a href="dashboard.html">My Account</a><a href="admin.html">Admin</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>💰 Live Scrap Rates</h1>
+  <p>Aaj ke best rates — rozana subah 9 baje update hote hain</p>
+  <p style="font-size:13px;opacity:0.7;margin-top:8px">Last updated: <span id="updateTime"></span></p>
+</div>
+
+<div style="max-width:1100px;margin:40px auto;padding:0 5%">
+
+  <div class="alert alert-success">✅ Aaj ke rates active hain. Yeh rates pickup ke time apply honge. 10kg se zyada maal pe extra 5% bonus milta hai!</div>
+
+  <div style="display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap">
+    <button class="tab active" onclick="filterCat('all',this)">Sab Dekho</button>
+    <button class="tab" onclick="filterCat('metal',this)">🔩 Dhaatu</button>
+    <button class="tab" onclick="filterCat('paper',this)">📰 Kaagaz</button>
+    <button class="tab" onclick="filterCat('plastic',this)">🍶 Plastic</button>
+    <button class="tab" onclick="filterCat('electronic',this)">📺 Electronic</button>
+    <button class="tab" onclick="filterCat('other',this)">📦 Aur Bhi</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="ratesTable">
+      <thead>
+        <tr><th>Samaan</th><th>Category</th><th>Rate (₹/kg)</th><th>Trend</th><th>Min Qty</th><th>Action</th></tr>
+      </thead>
+      <tbody id="ratesBody"></tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:48px">
+    <div class="section-title">📊 Rate Calculator</div>
+    <p style="color:var(--gray);margin:8px 0 24px">Apne samaan ka total estimate karo</p>
+    <div class="card" style="max-width:500px">
+      <div class="form-group">
+        <label>Samaan Choose Karo</label>
+        <select id="calcItem" onchange="calcPrice()">
+          <option value="12">Raddi / Kaagaz - ₹12/kg</option>
+          <option value="28">Loha / Steel - ₹28/kg</option>
+          <option value="480">Taamba - ₹480/kg</option>
+          <option value="320">Peetal - ₹320/kg</option>
+          <option value="8">Plastic - ₹8/kg</option>
+          <option value="10">Cardboard - ₹10/kg</option>
+          <option value="40">Aluminum - ₹40/kg</option>
+          <option value="35">Electronics (Mixed) - ₹35/kg</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Wazan (kg mein)</label>
+        <input type="number" id="calcWeight" placeholder="10" oninput="calcPrice()" min="1">
+      </div>
+      <div id="calcResult" style="display:none;background:var(--green-light);padding:16px;border-radius:12px;margin-top:8px">
+        <div style="font-size:14px;color:var(--gray)">Estimated Amount:</div>
+        <div id="calcAmount" style="font-size:32px;font-weight:800;color:var(--green)"></div>
+        <div id="calcBonus" style="font-size:13px;color:var(--green);margin-top:4px"></div>
+      </div>
+      <a href="booking.html" class="btn-primary" style="margin-top:16px;display:block;text-align:center">📅 Abhi Book Karo</a>
+    </div>
+  </div>
+
+  <div style="margin-top:48px">
+    <div class="section-title">ℹ️ Rate Ke Baare Mein</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+      <div class="card"><h4 style="font-weight:700;margin-bottom:8px">🎯 Rate Kaise Tay Hote Hain?</h4><p style="font-size:14px;color:var(--gray);line-height:1.7">Humare rates rozana market survey ke baad update hote hain. Hum Betul Scrap Market, online metal prices aur local demand dekh ke best rate dete hain.</p></div>
+      <div class="card"><h4 style="font-weight:700;margin-bottom:8px">💡 Zyada Paisa Paane Ka Tips</h4><p style="font-size:14px;color:var(--gray);line-height:1.7">Samaan ko sort karke rakhein (mix mat karein). 10kg se zyada pe 5% bonus milta hai. Copper aur brass ko alag rakhein — rate zyada milega.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="foot-brand"><div class="foot-logo">♻ Kachra Seth</div><p>Betul District ka sabse bharosemand kabadiwala network.</p><p>📞 1800-KACHRA<br>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ee868b829eae858f8d869c8f9d8b9a86c08780">[email&#160;protected]</a></p></div>
+    <div class="foot-col"><h5>Services</h5><a href="booking.html">Ghar Se Pickup</a><a href="rates.html">Live Rates</a><a href="#">Bulk Pickup</a></div>
+    <div class="foot-col"><h5>Kabadiwala</h5><a href="kabadiwala.html">Join Network</a><a href="#">Training</a><a href="#">Earnings</a></div>
+    <div class="foot-col"><h5>Company</h5><a href="#">About Us</a><a href="#">Blog</a><a href="#">Privacy</a></div>
+  </div>
+  <div class="foot-bottom">© 2024 Kachra Seth. Betul mein banaa, Betul ke liye. 🌱</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="main.js"></script>
+<script>
+const rates = [
+  {name:'Raddi / Kaagaz',cat:'paper',rate:12,trend:'stable',min:'5kg',icon:'📰'},
+  {name:'Akhbaar (Newspaper)',cat:'paper',rate:10,trend:'down',min:'5kg',icon:'📰'},
+  {name:'Books / Copy',cat:'paper',rate:14,trend:'up',min:'2kg',icon:'📚'},
+  {name:'Cardboard / Dabba',cat:'paper',rate:10,trend:'stable',min:'5kg',icon:'📦'},
+  {name:'Loha / Iron',cat:'metal',rate:28,trend:'up',min:'10kg',icon:'🔩'},
+  {name:'Steel',cat:'metal',rate:32,trend:'stable',min:'5kg',icon:'⚙️'},
+  {name:'Taamba / Copper',cat:'metal',rate:480,trend:'up',min:'1kg',icon:'🟡'},
+  {name:'Peetal / Brass',cat:'metal',rate:320,trend:'stable',min:'1kg',icon:'🟤'},
+  {name:'Aluminum',cat:'metal',rate:40,trend:'down',min:'2kg',icon:'🥈'},
+  {name:'Stainless Steel',cat:'metal',rate:35,trend:'stable',min:'2kg',icon:'🔧'},
+  {name:'Plastic (Mixed)',cat:'plastic',rate:8,trend:'stable',min:'10kg',icon:'🍶'},
+  {name:'Hard Plastic',cat:'plastic',rate:12,trend:'up',min:'5kg',icon:'🧴'},
+  {name:'PET Bottle',cat:'plastic',rate:15,trend:'stable',min:'5kg',icon:'🧊'},
+  {name:'TV / Monitor',cat:'electronic',rate:40,trend:'stable',min:'1pc',icon:'📺'},
+  {name:'Mobile / Laptop',cat:'electronic',rate:80,trend:'up',min:'1pc',icon:'📱'},
+  {name:'Wire / Cable',cat:'electronic',rate:35,trend:'stable',min:'2kg',icon:'🔌'},
+  {name:'AC / Fridge (Old)',cat:'electronic',rate:50,trend:'up',min:'1pc',icon:'❄️'},
+  {name:'Kaanch / Glass',cat:'other',rate:5,trend:'stable',min:'10kg',icon:'🪟'},
+  {name:'Rubber',cat:'other',rate:18,trend:'stable',min:'5kg',icon:'⚫'},
+  {name:'Kapda / Cloth',cat:'other',rate:6,trend:'down',min:'10kg',icon:'👕'},
+];
+
+let currentCat = 'all';
+
+function renderRates(data){
+  const tbody = document.getElementById('ratesBody');
+  tbody.innerHTML = data.map(r => `
+    <tr data-cat="${r.cat}">
+      <td><span style="font-size:18px">${r.icon}</span> ${r.name}</td>
+      <td><span class="badge badge-green">${r.cat}</span></td>
+      <td style="font-size:16px;font-weight:800;color:var(--green)">₹${r.rate}</td>
+      <td>${r.trend==='up'?'<span style="color:#27ae60">▲ Up</span>':r.trend==='down'?'<span style="color:#e74c3c">▼ Down</span>':'<span style="color:#888">— Stable</span>'}</td>
+      <td style="color:var(--gray)">${r.min}</td>
+      <td><a href="booking.html" class="btn-primary" style="padding:6px 14px;font-size:13px">Book</a></td>
+    </tr>
+  `).join('');
+}
+
+function filterCat(cat, el){
+  currentCat = cat;
+  document.querySelectorAll('.tabs .tab, button.tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const filtered = cat==='all' ? rates : rates.filter(r=>r.cat===cat);
+  renderRates(filtered);
+}
+
+function calcPrice(){
+  const rate = parseFloat(document.getElementById('calcItem').value);
+  const weight = parseFloat(document.getElementById('calcWeight').value);
+  if(!weight || weight<=0){document.getElementById('calcResult').style.display='none';return;}
+  const base = rate * weight;
+  const bonus = weight >= 10 ? base * 0.05 : 0;
+  const total = base + bonus;
+  document.getElementById('calcResult').style.display='block';
+  document.getElementById('calcAmount').textContent = '₹' + Math.round(total).toLocaleString('en-IN');
+  document.getElementById('calcBonus').textContent = weight>=10 ? `✅ 10kg+ bonus included: +₹${Math.round(bonus)}` : `💡 10kg se zyada becho

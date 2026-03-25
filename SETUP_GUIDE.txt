@@ -1,0 +1,73 @@
+================================================
+KACHRA SETH - BETUL DISTRICT
+COMPLETE SETUP GUIDE
+================================================
+
+STEP 1: WEBSITE LIVE KARO (FREE - 5 minute)
+------------------------------------------
+1. netlify.com/drop kholein
+2. Saari 8 files + netlify.toml select karein
+3. Drop karein — URL mil jayega!
+4. Example: kachra-seth-betul.netlify.app
+
+STEP 2: CUSTOM DOMAIN (Optional - ₹500/saal)
+---------------------------------------------
+1. GoDaddy.com ya Namecheap.com pe
+   "kachraseth.in" ya "kachraseth.co.in" khareedein
+2. Netlify Dashboard > Domain Settings mein add karein
+3. 24 ghante mein live ho jayega
+
+STEP 3: RAZORPAY PAYMENT SETUP (FREE account)
+----------------------------------------------
+1. razorpay.com pe jaao
+2. "Sign Up" karein (free)
+3. Business details daalein:
+   - Business Name: Kachra Seth
+   - Business Type: Individual / Proprietorship
+   - Category: E-commerce
+4. Dashboard > Settings > API Keys
+5. "Key ID" copy karein
+6. main.js file mein:
+   "YOUR_RAZORPAY_KEY_ID" ki jagah apna Key ID paste karein
+7. Apna UPI ID bhi daalein:
+   "kachraseth@paytm" ki jagah apna UPI daalein
+
+STEP 4: UPI DIRECT (Free - No charges)
+---------------------------------------
+main.js mein line dhundein:
+  var upiId = "kachraseth@paytm";
+Apna UPI ID daalein (PhonePe/GPay/Paytm)
+
+STEP 5: RAZORPAY CHARGES
+-------------------------
+- Account: FREE
+- Per transaction: 2% + GST
+- Settlement: T+2 days (2 din baad bank mein)
+- UPI: Free (koi charge nahi)
+
+STEP 6: FUTURE - ALL INDIA EXPAND
+-----------------------------------
+Jab Betul successful ho jaye:
+1. main.js mein nayi city add karein
+2. Wahi website copy karein
+3. New Netlify URL pe deploy karein
+- Koi bada kharcha nahi!
+
+CONTACT & SUPPORT
+-----------------
+Email: help@kachraseth.in
+Helpline: 1800-KACHRA
+
+================================================
+FILES LIST:
+- index.html      (Main Page)
+- rates.html      (Live Rates)
+- booking.html    (Pickup Booking)
+- kabadiwala.html (Join Network)
+- dashboard.html  (User Account)
+- admin.html      (Admin Panel)
+- style.css       (Design)
+- main.js         (JavaScript + Betul Data)
+- netlify.toml    (Hosting Config)
+- SETUP_GUIDE.txt (Yahi file)
+================================================
